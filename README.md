@@ -126,7 +126,7 @@ Frontend:
 
 ```bash
 cd frontend
-npm test -- --run
+npm test
 ```
 
 Backend:
