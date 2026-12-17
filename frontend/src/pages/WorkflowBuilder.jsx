@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { Plus, Save, ArrowLeft } from "lucide-react";
@@ -22,6 +22,7 @@ function WorkflowBuilder() {
   const { id } = useParams();
   const location = useLocation();
   const generatedWorkflow = location.state?.workflow;
+  const loadedWorkflowId = useRef(null);
 
   const [name, setName] = useState(
     generatedWorkflow?.name || "Untitled Workflow",
@@ -79,8 +80,10 @@ function WorkflowBuilder() {
 
   // Populate builder with saved workflow data
   useEffect(() => {
-    if (id && selectedWorkflow?._id === id) {
-      setName(selectedWorkflow.name);
+    if (id && selectedWorkflow?._id === id && loadedWorkflowId.current !== id) {
+      loadedWorkflowId.current = id;
+
+      setName(selectedWorkflow.name || "");
       setDescription(selectedWorkflow.description || "");
       setNodes(selectedWorkflow.nodes || []);
       setEdges(selectedWorkflow.edges || []);
