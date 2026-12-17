@@ -15,6 +15,20 @@ NexFlow is a full-stack web application that helps users create, manage, and exe
 - **Visual Workflow Builder:** Create workflows using triggers, actions, approvals, and conditions.
 - **Workflow Execution:** Run workflows with simulated step-by-step execution.
 - **Execution History:** View execution status and logs.
+ ## Screenshots
+
+### Dashboard
+![NexFlow Dashboard](screenshots/dashboard.png)
+
+### Workflow Builder
+![Workflow Builder](screenshots/workflow-builder.png)
+![Workflow Builder](screenshots/workflow-builder2.png)
+
+### AI Assistant
+![AI Assistant](screenshots/ai-assistant.png)
+
+### Execution History
+![Execution History](screenshots/execution-history.png)
 
 ## Tech Stack
 
